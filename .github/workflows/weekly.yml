@@ -31,7 +31,7 @@ jobs:
 
       - name: 4. 執行 Python 腳本產出週報
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINIAPIKEY }}
         run: |
           python scripts/1_macro_inputs.py
           python scripts/2_news_collect.py
