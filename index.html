@@ -214,33 +214,13 @@
   </main>
 
   <script>
-    // 之後每次 GitHub Actions 跑完，只要讓 Python 自動更新這份 JSON 陣列（或外部 reports.json）即可
-    const REPORTS = [
-      {
-        date: "2026-12-21",
-        label: "2026-12-21 · latest report",
-        file: "./output/AIO_Weekly_Report_2026-12-21__FULL.pdf",
-        latest: true
-      },
-      {
-        date: "2026-12-14",
-        label: "2026-12-14",
-        file: "./output/AIO_Weekly_Report_2026-12-14__FULL.pdf",
-        latest: false
-      },
-      {
-        date: "2026-12-07",
-        label: "2026-12-07",
-        file: "./output/AIO_Weekly_Report_2026-12-07__FULL.pdf",
-        latest: false
-      }
-    ];
-
     const pdfFrame = document.getElementById("pdfFrame");
     const openLink = document.getElementById("openLink");
     const downloadLink = document.getElementById("downloadLink");
     const currentMeta = document.getElementById("currentMeta");
     const archiveList = document.getElementById("archiveList");
+
+    let REPORTS = [];
 
     function selectReport(index) {
       const report = REPORTS[index];
@@ -274,8 +254,25 @@
       });
     }
 
-    renderArchive();
-    selectReport(0);
+    async function init() {
+      try {
+        // 加上時間戳記 (?t=...) 避免瀏覽器讀到舊快取
+        const res = await fetch("./output/reports.json?t=" + Date.now());
+        if (!res.ok) throw new Error("尚未產生 reports.json");
+        REPORTS = await res.json();
+        if (REPORTS.length > 0) {
+          renderArchive();
+          selectReport(0);
+        } else {
+          currentMeta.textContent = "目前尚無報告檔案。";
+        }
+      } catch (err) {
+        currentMeta.textContent = "等待第一份自動報告產生中...";
+        console.error(err);
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
