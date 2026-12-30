@@ -45,4 +45,4 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "chore: update weekly AIO report"
           git pull --rebase origin main
-          git pushh
+          git push
