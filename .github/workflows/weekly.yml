@@ -26,22 +26,17 @@ jobs:
 
       - name: 3. 安裝套件與 Playwright 瀏覽器
         run: |
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          # 如果你的腳本有用到 Playwright 抓 Amazon，保留下面這行；沒有的話可以刪掉
-          # playwright install --with-deps chromium
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
 
       - name: 4. 執行 Python 腳本產出週報
         env:
-          # API Key 之後存在 Settings -> Secrets and variables -> Actions
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         run: |
-          # 這裡依序填入你之後寫好的腳本檔名
-          # python scripts/1_macro_inputs.py
-          # python scripts/2_news_collect.py
-          # python scripts/3_amazon_rank.py
-          # python scripts/5_build_pdf.py
-          echo "測試執行成功！時間：$(date)" > output/last_run.txt
+          python scripts/1_macro_inputs.py
+          python scripts/2_news_collect.py
+          python scripts/3_amazon_rank.py
+          python scripts/5_build_pdf.py
 
       - name: 5. 將最新的檔案存回 GitHub（自動觸發網頁更新）
         run: |
