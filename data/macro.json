@@ -2,28 +2,28 @@
   {
     "name": "Copper",
     "unit": "USD/lb",
-    "spot": 5.5,
-    "chg_1w": 2.03,
-    "chg_6m": -10.08,
-    "chg_12m": -4.01,
+    "spot": 5.51,
+    "chg_1w": 2.2,
+    "chg_6m": -9.94,
+    "chg_12m": -3.85,
     "trend": "Up"
   },
   {
     "name": "Aluminum",
     "unit": "USD/ton",
-    "spot": 2573.25,
-    "chg_1w": -9.8,
-    "chg_6m": -24.67,
-    "chg_12m": -11.24,
+    "spot": 2575.5,
+    "chg_1w": -9.72,
+    "chg_6m": -24.6,
+    "chg_12m": -11.17,
     "trend": "Down"
   },
   {
     "name": "Brent",
     "unit": "USD/bbl",
-    "spot": 85.93,
-    "chg_1w": -8.49,
-    "chg_6m": 19.68,
-    "chg_12m": 38.78,
+    "spot": 86.34,
+    "chg_1w": -8.05,
+    "chg_6m": 20.25,
+    "chg_12m": 39.44,
     "trend": "Down"
   }
 ]
