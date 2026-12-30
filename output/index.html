@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIO Liquid Cooling — Weekly Intelligence Report</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e2e5ea;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: #10b981; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: #f3f4f6; }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover { background: #374151; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-bar h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .meta-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      height: calc(100vh - 170px);
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #2b2d30;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .sidebar h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .archive-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .archive-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .archive-item:hover { background: #f3f4f6; }
+
+    .archive-item.active {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .viewer-card { height: 70vh; min-height: 480px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">aio-report<span>.</span></div>
+    <div class="actions">
+      <a id="openLink" class="btn" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+      <a id="downloadLink" class="btn btn-primary" href="#" download>下載 PDF</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="meta-bar">
+      <div>
+        <h1>AIO (gaming) — weekly</h1>
+        <p id="currentMeta" class="meta-sub">載入中...</p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="viewer-card">
+        <iframe id="pdfFrame" title="AIO Weekly Report PDF Preview"></iframe>
+      </section>
+
+      <aside class="sidebar">
+        <h2>歷期報告清單</h2>
+        <ul id="archiveList" class="archive-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // 之後每次 GitHub Actions 跑完，只要讓 Python 自動更新這份 JSON 陣列（或外部 reports.json）即可
+    const REPORTS = [
+      {
+        date: "2026-12-21",
+        label: "2026-12-21 · latest report",
+        file: "./output/AIO_Weekly_Report_2026-12-21__FULL.pdf",
+        latest: true
+      },
+      {
+        date: "2026-12-14",
+        label: "2026-12-14",
+        file: "./output/AIO_Weekly_Report_2026-12-14__FULL.pdf",
+        latest: false
+      },
+      {
+        date: "2026-12-07",
+        label: "2026-12-07",
+        file: "./output/AIO_Weekly_Report_2026-12-07__FULL.pdf",
+        latest: false
+      }
+    ];
+
+    const pdfFrame = document.getElementById("pdfFrame");
+    const openLink = document.getElementById("openLink");
+    const downloadLink = document.getElementById("downloadLink");
+    const currentMeta = document.getElementById("currentMeta");
+    const archiveList = document.getElementById("archiveList");
+
+    function selectReport(index) {
+      const report = REPORTS[index];
+      if (!report) return;
+
+      pdfFrame.src = report.file;
+      openLink.href = report.file;
+      downloadLink.href = report.file;
+      downloadLink.setAttribute("download", report.file.split("/").pop());
+      currentMeta.textContent = report.label;
+
+      document.querySelectorAll(".archive-item").forEach((el, i) => {
+        el.classList.toggle("active", i === index);
+      });
+    }
+
+    function renderArchive() {
+      archiveList.innerHTML = "";
+      REPORTS.forEach((report, index) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "archive-item";
+        btn.innerHTML = `
+          <span>${report.date}</span>
+          ${report.latest ? '<span class="badge">最新</span>' : ""}
+        `;
+        btn.addEventListener("click", () => selectReport(index));
+        li.appendChild(btn);
+        archiveList.appendChild(li);
+      });
+    }
+
+    renderArchive();
+    selectReport(0);
+  </script>
+</body>
+</html>
