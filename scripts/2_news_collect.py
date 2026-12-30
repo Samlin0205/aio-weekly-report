@@ -59,7 +59,7 @@ if api_key and articles:
             "activity, new launches, pricing, and highlight any be quiet! / Asetek mentions):\n\n"
             + headlines_text
         )
-        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        resp = client.models.generate_content(model="gemini-3.5-flash", contents=prompt)
         ai_summary = resp.text.strip()
     except Exception as e:
         ai_summary = f"Gemini summary failed: {e}"
