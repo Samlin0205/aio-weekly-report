@@ -1,0 +1,7 @@
+yfinance
+feedparser
+requests
+google-genai
+playwright
+reportlab
+pypdf
