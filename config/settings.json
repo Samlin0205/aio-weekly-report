@@ -1,0 +1,37 @@
+{
+  "report_title": "AIO Liquid Cooling Market Intelligence Report",
+  "prepared_for": "be quiet! / Listan GmbH",
+  "lookback_days": 7,
+  "macro_materials": [
+    { "name": "Copper", "symbol": "HG=F", "unit": "USD/lb" },
+    { "name": "Aluminum", "symbol": "ALI=F", "unit": "USD/ton" },
+    { "name": "Brent", "symbol": "BZ=F", "unit": "USD/bbl" }
+  ],
+  "brands_monitored": [
+    "be quiet!", "Asetek", "Corsair", "NZXT", "Cooler Master",
+    "Arctic", "MSI", "ASUS", "Lian Li", "Thermaltake",
+    "DeepCool", "Phanteks", "ID-COOLING", "Thermalright", "TRYX", "Montech"
+  ],
+  "rss_feeds": [
+    { "region": "US", "name": "Tom's Hardware", "url": "https://www.tomshardware.com/feeds/all" },
+    { "region": "TW", "name": "TechPowerUp", "url": "https://www.techpowerup.com/rss/news" },
+    { "region": "DE", "name": "ComputerBase", "url": "https://www.computerbase.de/rss/news.xml" }
+  ],
+  "amazon_bestsellers": [
+    {
+      "region": "US",
+      "currency": "USD",
+      "url": "https://www.amazon.com/Best-Sellers-Computers-Accessories-Water-Cooling-Systems/zgbs/pc/3015422011"
+    },
+    {
+      "region": "DE",
+      "currency": "EUR",
+      "url": "https://www.amazon.de/gp/bestsellers/computers/430205031"
+    },
+    {
+      "region": "JP",
+      "currency": "JPY",
+      "url": "https://www.amazon.co.jp/gp/bestsellers/computers/2151910051"
+    }
+  ]
+}
