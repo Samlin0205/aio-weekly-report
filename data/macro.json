@@ -2,10 +2,10 @@
   {
     "name": "Copper",
     "unit": "USD/lb",
-    "spot": 5.49,
-    "chg_1w": 1.91,
-    "chg_6m": -10.19,
-    "chg_12m": -4.12,
+    "spot": 5.5,
+    "chg_1w": 2.03,
+    "chg_6m": -10.08,
+    "chg_12m": -4.01,
     "trend": "Up"
   },
   {
@@ -20,10 +20,10 @@
   {
     "name": "Brent",
     "unit": "USD/bbl",
-    "spot": 85.99,
-    "chg_1w": -8.42,
-    "chg_6m": 19.76,
-    "chg_12m": 38.87,
+    "spot": 85.93,
+    "chg_1w": -8.49,
+    "chg_6m": 19.68,
+    "chg_12m": 38.78,
     "trend": "Down"
   }
 ]

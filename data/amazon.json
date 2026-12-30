@@ -1,111 +1,323 @@
 {
-  "US": [],
-  "DE": [],
+  "US": [
+    {
+      "rank": 1,
+      "name": "ARCTIC Liquid Freezer III Pro 360 A-RGB - AIO CPU Cooler, Water Cooling | C",
+      "asin": "B0DLWFCVSD",
+      "price_usd": 76.99,
+      "change": "NEW"
+    },
+    {
+      "rank": 2,
+      "name": "ARCTIC Liquid Freezer III Pro 360 - AIO CPU Cooler,3 x 120 mm Water Cooling",
+      "asin": "B0DLWGG85P",
+      "price_usd": 69.89,
+      "change": "NEW"
+    },
+    {
+      "rank": 3,
+      "name": "NZXT Kraken Plus 240 RGB - 240mm AIO CPU Cooler, LCD - White | 240mm RGB AI",
+      "asin": "B0F5SNTBNC",
+      "price_usd": 179.99,
+      "change": "NEW"
+    },
+    {
+      "rank": 4,
+      "name": "LIAN LI HydroShift II OLED Curved 360 TL Flex AIO Cooler-Black-HS2OLDC36TB ",
+      "asin": "B0GLFFJSYS",
+      "price_usd": 339.99,
+      "change": "NEW"
+    },
+    {
+      "rank": 5,
+      "name": "ARCTIC Liquid Freezer III Pro 240 - AIO CPU Cooler,2 x 120 mm Water Cooling",
+      "asin": "B0DLWFBHSL",
+      "price_usd": 58.79,
+      "change": "NEW"
+    },
+    {
+      "rank": 6,
+      "name": "ARCTIC Liquid Freezer III Pro 240 A-RGB - AIO CPU Cooler, Water Cooling | C",
+      "asin": "B0DLWGL38S",
+      "price_usd": 64.19,
+      "change": "NEW"
+    },
+    {
+      "rank": 7,
+      "name": "Thermalright Aqua Elite 240 V3 Water Cooling CPU Cooler, Double PWM ARGB Fa",
+      "asin": "B0CCNS5NZ9",
+      "price_usd": 44.9,
+      "change": "NEW"
+    },
+    {
+      "rank": 8,
+      "name": "Thermalright Frozen Notte 360 Black ARGB V2 Water Cooling CPU Cooler, 360 B",
+      "asin": "B0BDDZGLXL",
+      "price_usd": 55.39,
+      "change": "NEW"
+    },
+    {
+      "rank": 9,
+      "name": "Lian Li HydroShift II LCD-S 360 Fanless Liquid CPU Cooler, Square LCD,White",
+      "asin": "B0FPCSG6J5",
+      "price_usd": 159.99,
+      "change": "NEW"
+    },
+    {
+      "rank": 10,
+      "name": "Thermalright Aqua Elite 120 V3 AIO CPU Cooler, 120mm Liquid Cooling, ARGB P",
+      "asin": "B0CL8ZMPL2",
+      "price_usd": 34.59,
+      "change": "NEW"
+    },
+    {
+      "rank": 11,
+      "name": "Thermalright Aqua Elite 360 V3 Water Cooling CPU Cooler, 3 PWM ARGB Fans wi",
+      "asin": "B0CCNVFXWH",
+      "price_usd": 54.9,
+      "change": "NEW"
+    },
+    {
+      "rank": 12,
+      "name": "Antec Ultra 360 ARGB Liquid CPU Cooler, 3x120mm PWM Fans, High-Performance ",
+      "asin": "B0H7TLY7H8",
+      "price_usd": 44.99,
+      "change": "NEW"
+    },
+    {
+      "rank": 13,
+      "name": "Cooler Master 240 Core II AIO Liquid CPU Cooler, Infinity Mirror ARGB | AMD",
+      "asin": "B0DQ2NBJ99",
+      "price_usd": 44.99,
+      "change": "NEW"
+    },
+    {
+      "rank": 14,
+      "name": "Thermalright Frozen Notte 240 Black ARGB V2 Water Cooling CPU Cooler | 240 ",
+      "asin": "B0BLHGG9RF",
+      "price_usd": 44.19,
+      "change": "NEW"
+    },
+    {
+      "rank": 15,
+      "name": "TRYX Panorama SE 360mm AIO Curved Screen GIPHY Built-in Asetek 280w TDP | 6",
+      "asin": "B0F9WV43J1",
+      "price_usd": 234.99,
+      "change": "NEW"
+    }
+  ],
+  "DE": [
+    {
+      "rank": 1,
+      "name": "CORSAIR NAUTILUS 360 RS ARGB CPU-Flüssigkeitskühler – 360mm AIO – Schwarz |",
+      "asin": "B0DF7C4YPQ",
+      "price_usd": 97.78,
+      "change": "NEW"
+    },
+    {
+      "rank": 2,
+      "name": "ASUS TUF Gaming LC III 360 ARGB LCD All-in-One-Flüssig-CPU Wasserkühlung | ",
+      "asin": "B0FGZ71S3K",
+      "price_usd": 17681.56,
+      "change": "NEW"
+    },
+    {
+      "rank": 3,
+      "name": "ARCTIC Liquid Freezer III Pro 360 - Wasserkühlung PC, AIO CPU Wasserkühler ",
+      "asin": "B0DLWGG85P",
+      "price_usd": 8686.87,
+      "change": "NEW"
+    },
+    {
+      "rank": 4,
+      "name": "be quiet! Pure Loop 3 240mm AiO CPU Wasserkühlung, für übertaktete Systeme ",
+      "asin": "B0FNMN4BM3",
+      "price_usd": 69.12,
+      "change": "NEW"
+    },
+    {
+      "rank": 5,
+      "name": "TZMRIT PF360-SE Aio Wasserkühlung 360mm mit 4'' LCD Display,Schwarz | 300TD",
+      "asin": "B0G6KQBYGM",
+      "price_usd": 8519.65,
+      "change": "NEW"
+    },
+    {
+      "rank": 6,
+      "name": "ARCTIC Liquid Freezer III Pro 360 A-RGB (schwarz) - Wasserkühlung PC | AIO ",
+      "asin": "B0DLWFCVSD",
+      "price_usd": 10808.53,
+      "change": "NEW"
+    },
+    {
+      "rank": 7,
+      "name": "Thermalright TR FW PRO 360 ARGB Black CPU-Wasserkühler mit PWM-Lüfter, 2000",
+      "asin": "B0G4JGPWYB",
+      "price_usd": 8139.42,
+      "change": "NEW"
+    },
+    {
+      "rank": 8,
+      "name": "MSI MAG CORELIQUID A13 360 WHITE - AIO CPU-Wasserskühler | Volle CPU-Abdeck",
+      "asin": "B0BSLS6YRG",
+      "price_usd": 48.56,
+      "change": "NEW"
+    },
+    {
+      "rank": 9,
+      "name": "CORSAIR iCUE LINK TITAN 360 RX RGB Flüssig-CPU-Kühler – Schwarz | 360mm AIO",
+      "asin": "B0D6BFBLTK",
+      "price_usd": 149.33,
+      "change": "NEW"
+    },
+    {
+      "rank": 10,
+      "name": "ARCTIC Liquid Freezer III Pro 240 - Wasserkühlung PC, AIO CPU Wasserkühler ",
+      "asin": "B0DLWFBHSL",
+      "price_usd": 9148.06,
+      "change": "NEW"
+    },
+    {
+      "rank": 11,
+      "name": "NZXT Kraken Elite 360 RGB - 360mm AIO-CPU-Kühler, LCD - Weiß | 360mm RGB-AI",
+      "asin": "B0D9GWQPDM",
+      "price_usd": 210.85,
+      "change": "NEW"
+    },
+    {
+      "rank": 12,
+      "name": "Thermalright TR AQUA ELITE 120 V3 AIO CPU-Kühler, 120mm Flüssigkeitskühlung",
+      "asin": "B0G4VYXG4W",
+      "price_usd": 3057.87,
+      "change": "NEW"
+    },
+    {
+      "rank": 13,
+      "name": "be quiet! Silent Loop 3 360mm AiO CPU Wasserkühlung PC, Overclocking | 3x 1",
+      "asin": "B0DWZJNH28",
+      "price_usd": 117.05,
+      "change": "NEW"
+    },
+    {
+      "rank": 14,
+      "name": "Thermalright TR Wonder Vision 360 UB ARGB Schwarz CPU-Wasserkühler,6,67-Zol",
+      "asin": "B0G4H8XFCS",
+      "price_usd": 18225.82,
+      "change": "NEW"
+    },
+    {
+      "rank": 15,
+      "name": "Thermalright TR Mjolnir Vision 360 UB PRO ARGB Schwarzer CPU-Aio-Kühler,360",
+      "asin": "B0G4JN1HW7",
+      "price_usd": 7476.93,
+      "change": "NEW"
+    }
+  ],
   "JP": [
     {
       "rank": 1,
       "name": "CORSAIR NAUTILUS 240ラジエーター RSケースファン付き 水冷式CPUクーラー – ブラック – CW-9060088-WW | 低",
       "asin": "B0DF7DH5Z5",
       "price_usd": 7.27,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 2,
       "name": "ARCTIC Liquid Freezer III Pro 360 オールインワン（AIO）CPU水冷クーラー 120mm ファン ×3 38mm ラ",
       "asin": "B0DLWGG85P",
       "price_usd": 16.79,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 3,
       "name": "CORSAIR NAUTILUS -ノーチラス- 360ラジエーター RS ARGBケースファン付き 水冷式CPUクーラー ホワイト | 360mm ",
       "asin": "B0DF7G8JFP",
       "price_usd": 4.78,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 4,
       "name": "Ocypus Iota L36 BK 簡易水冷 360mm CPUクーラー 温度表示付き,300W TDP、搭載FDB静音 PCファン、高負荷作業対応",
       "asin": "B0DF7RD6PT",
       "price_usd": 58.34,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 5,
       "name": "CORSAIR iCUE LINK TITAN 360ラジエーター RX ARGBケースファン付き – ホワイト – CW-9061026-WW | ",
       "asin": "B0DF79SWMJ",
       "price_usd": 2.72,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 6,
       "name": "ARCTIC Liquid Freezer III Pro 360 A-RGB オールインワン（AIO）CPU水冷クーラー 120mm ファン ×3 ",
       "asin": "B0DLWFCVSD",
       "price_usd": 20.75,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 7,
       "name": "EKWB EK-CryoFuel クリア濃縮液 100ml PC液冷媒 水冷剤 | DIY水冷PC冷却液。蒸留水と混ぜて利用します。",
       "asin": "B07LB27595",
       "price_usd": 20.16,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 8,
       "name": "THERMALRIGHT AQUA ELITE 120 V3 AIO CPU クーラー、 120 液体冷却列、 ARGB PWM クーラーファン、イン",
       "asin": "B0CLG8CQHY",
       "price_usd": 32.88,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 9,
       "name": "Thermalright FW 240ブラックARGB CPUウォータークーラー、2000RPMの2つのPWMファン、320 * 240解像度のIPS",
       "asin": "B0D1KGXTHM",
       "price_usd": 60.05,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 10,
       "name": "TR Thermalright Peerless Vision 360 ARGB White CPU AIOクーラー、PC 360仕様水冷システム、3",
       "asin": "B0GLFPWMWM",
       "price_usd": 102.65,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 11,
       "name": "MSI MAG CORELIQUID I360 WHITE 360mm簡易水冷CPUクーラー ホワイト FN2490",
       "asin": "B0D54QF24R",
       "price_usd": 2.11,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 12,
       "name": "玄人志向 水冷 CPUクーラー LED モデル 240mm (120mm PWMファン×2) ASETEK 製ラジエーター搭載 KURO-AIOWC2",
       "asin": "B0DT1J9FDM",
       "price_usd": 0.17,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 13,
       "name": "Ocypus Sigma PRO L24 WH 簡易水冷 CPUクーラー240mm 搭載3.5インチIPS液晶、640×480解像度、290W冷却性 ",
       "asin": "B0FGXB8RVV",
       "price_usd": 71.56,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 14,
       "name": "LIANLI 水冷システム HydroShift II LCD-S 360 CL ブラック 「UNIFAN CL120 Wireless」採用 360",
       "asin": "B0G1TPF7B6",
       "price_usd": 0.17,
-      "change": "NEW"
+      "change": "-"
     },
     {
       "rank": 15,
       "name": "LIANLI 水冷システム HydroShift II OLED Curved 360 P28 ホワイト 6.67インチカーブディスプレイ搭載 サイド",
       "asin": "B0H2VNTWMJ",
       "price_usd": 0.06,
-      "change": "NEW"
+      "change": "-"
     }
   ]
 }
