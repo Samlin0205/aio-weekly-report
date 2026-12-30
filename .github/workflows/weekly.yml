@@ -44,5 +44,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "chore: update weekly AIO report"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push
