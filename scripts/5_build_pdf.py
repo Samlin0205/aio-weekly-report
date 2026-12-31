@@ -292,7 +292,7 @@ story.append(Spacer(1, 10 * mm))
 story.append(Paragraph("AIO Liquid Cooling<br/>Market Intelligence Report", title_style))
 story.append(HRFlowable(width="100%", thickness=1.5, color=NAVY, spaceBefore=6, spaceAfter=8))
 story.append(Paragraph(f"Weekly Edition  |  {today_str}", subtitle_style))
-story.append(Paragraph("Prepared for: be quiet! / Listan GmbH", prep_style))
+story.append(Paragraph("Prepared for: Sam Lin / Be quiet! ", prep_style))
 story.append(Spacer(1, 6 * mm))
 
 dual_col = Table(
