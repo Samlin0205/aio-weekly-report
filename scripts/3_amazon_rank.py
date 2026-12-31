@@ -213,7 +213,20 @@ with sync_playwright() as p:
 
     browser.close()
 
-Path("data/amazon.json").write_text(json.dumps(current_data, ensure_ascii=False, indent=2), encoding="utf-8")
+# 若某地區這次被擋 (0 筆)，自動保留上一次成功的資料，避免 PDF 變空白
+for region in list(current_data.keys()):
+  if not current_data[region] and prev_data.get(region):
+    print(
+        f"[INFO] Amazon {region} empty this run, keeping previous cached data."
+    )
+    current_data[region] = prev_data[region]
+
+Path("data/amazon.json").write_text(
+    json.dumps(current_data, ensure_ascii=False, indent=2), encoding="utf-8"
+)
 if any(current_data.values()):
-    prev_path.write_text(json.dumps(current_data, ensure_ascii=False, indent=2), encoding="utf-8")
+  prev_path.write_text(
+      json.dumps(current_data, ensure_ascii=False, indent=2), encoding="utf-8"
+  )
 print("[OK] Saved Amazon rankings to data/amazon.json")
+
