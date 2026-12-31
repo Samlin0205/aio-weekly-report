@@ -430,12 +430,3 @@ Path("output/reports.json").write_text(
     encoding="utf-8",
 )
 print(f"[OK] Built {pdf_path} and updated output/reports.json")
-(
-    json.dumps(reports_index, ensure_ascii=False, indent=2),
-    encoding="utf-8",
-)
-print(f"[OK] Built {pdf_path} and updated output/reports.json")
- ensure_ascii=False, indent=2),
-    encoding="utf-8",
-)
-print(f"[OK] Built {pdf_path} and updated output/reports.json")
