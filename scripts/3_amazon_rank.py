@@ -17,16 +17,7 @@ LOCALE_MAP = {
 # 排除非一體式水冷主機的配件關鍵字
 EXCLUDE_KEYWORDS = [
     "retention kit", "mounting kit", "mounting bracket", "bracket",
-    "backplate", "standoff", "screw", "fitting", "coolant", "liquid",
-    "thermal paste", "contact frame", "adapter", "cable", "controller",
-    "リテンション", "ブラケット", "マウント", "グリス", "クーラント", "フィッティング",
-    "halterung", "montagekit", "wärmeleitpaste", "kühlflüssigkeit", "anschluss"
-]
-
-# 注意：上面若單獨放 "liquid" 會誤殺 "liquid cooler"，改用更精準的詞
-EXCLUDE_KEYWORDS = [
-    "retention kit", "mounting kit", "mounting bracket", "bracket",
-    "backplate", "standoff", "screw", "fitting", "coolant",
+    "backplate", "standoff", "screw", "fitting", "coolant", "cryofuel",
     "thermal paste", "contact frame", "adapter", "extension cable",
     "fan hub", "controller",
     "リテンション", "ブラケット", "マウントキット", "グリス", "クーラント", "フィッティング",
@@ -59,17 +50,16 @@ def parse_price_usd(card, currency: str, rates: dict):
     clean_text = price_text.replace("\xa0", " ").strip()
 
     if currency == "EUR":
-    # 嚴格比對德國站格式：例如 77,19 € 或 1.234,56 €
-    m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})", clean_text)
-    if m:
-        raw = m.group(1).replace(".", "").replace(",", ".")
-        try:
-            val = round(float(raw) * rates["EUR"], 2)
-            return val if 15 <= val <= 1000 else None
-        except ValueError:
-            return None
-    return None
-
+        # 嚴格比對德國站格式：例如 77,19 € 或 1.234,56 €
+        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})", clean_text)
+        if m:
+            raw = m.group(1).replace(".", "").replace(",", ".")
+            try:
+                val = round(float(raw) * rates["EUR"], 2)
+                return val if 15 <= val <= 1000 else None
+            except ValueError:
+                return None
+        return None
 
     # US / JP 格式
     m = re.search(r"([\d,]+(?:\.\d{1,2})?)", clean_text)
@@ -80,25 +70,6 @@ def parse_price_usd(card, currency: str, rates: dict):
     try:
         val = round(float(raw) * rates.get(currency, 1.0), 2)
         return val if 15 <= val <= 1000 else None
-    except ValueError:
-        return None
-
-    raw = m.group(1).replace(",", "")
-    try:
-        val = round(float(raw) * rates.get(currency, 1.0), 2)
-        # 簡單防呆：水冷散熱器價格若異常低於 15 美元，視為抓取異常回傳 None
-        return val if val >= 15 else None
-    except ValueError:
-        return None
-
-    raw = (m.group(1) or m.group(2)).strip()
-    if currency == "JPY":
-        raw = raw.replace(",", "").replace(".", "")
-    else:
-        raw = raw.replace(",", "")
-
-    try:
-        return round(float(raw) * rates.get(currency, 1.0), 2)
     except ValueError:
         return None
 
@@ -212,18 +183,17 @@ with sync_playwright() as p:
 
 # 若某地區這次被擋 (0 筆)，自動保留上一次成功的資料，避免 PDF 變空白
 for region in list(current_data.keys()):
-  if not current_data[region] and prev_data.get(region):
-    print(
-        f"[INFO] Amazon {region} empty this run, keeping previous cached data."
-    )
-    current_data[region] = prev_data[region]
+    if not current_data[region] and prev_data.get(region):
+        print(f"[INFO] Amazon {region} empty this run, keeping previous cached data.")
+        current_data[region] = prev_data[region]
 
 Path("data/amazon.json").write_text(
-    json.dumps(current_data, ensure_ascii=False, indent=2), encoding="utf-8"
+    json.dumps(current_data, ensure_ascii=False, indent=2),
+    encoding="utf-8",
 )
 if any(current_data.values()):
-  prev_path.write_text(
-      json.dumps(current_data, ensure_ascii=False, indent=2), encoding="utf-8"
-  )
+    prev_path.write_text(
+        json.dumps(current_data, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 print("[OK] Saved Amazon rankings to data/amazon.json")
-
