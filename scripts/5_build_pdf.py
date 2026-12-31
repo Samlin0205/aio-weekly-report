@@ -23,6 +23,7 @@ news = json.loads(Path("data/news.json").read_text(encoding="utf-8")) if Path("d
 amazon = json.loads(Path("data/amazon.json").read_text(encoding="utf-8")) if Path("data/amazon.json").exists() else {}
 
 doc = SimpleDocTemplate(str(pdf_path), pagesize=landscape(A4), rightMargin=28, leftMargin=28, topMargin=28, bottomMargin=28)
+styles = getSampleStyleSheet()
 for style_name in ["Normal", "Title", "Heading2"]:
     styles[style_name].fontName = CJK_FONT
 elements = []
