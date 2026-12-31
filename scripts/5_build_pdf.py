@@ -9,21 +9,11 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 
-# 優先嘗試載入系統安裝的思源黑體 (TTF/TTC)，找不到則退回 ReportLab 內建日文字型
-CJK_FONT = "HeiseiKakuGo-W5"  # 內建日文黑體備援
-font_candidates = [
-    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-]
-for fpath in font_candidates:
-    if Path(fpath).exists():
-        pdfmetrics.registerFont(TTFont("NotoCJK", fpath, subfontIndex=0))
-        CJK_FONT = "NotoCJK"
-        break
-if CJK_FONT == "HeiseiKakuGo-W5":
-    pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 
-Path("output").mkdir(exist_ok=True)
+CJK_FONT = "HeiseiKakuGo-W5"  # ReportLab 內建日文黑體，支援英、日文與常見漢字
+pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
 today = datetime.now().strftime("%Y-%m-%d")
 pdf_path = Path(f"output/AIO_Weekly_Report_{today}__FULL.pdf")
 
