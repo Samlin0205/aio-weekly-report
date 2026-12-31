@@ -59,20 +59,17 @@ def parse_price_usd(card, currency: str, rates: dict):
     clean_text = price_text.replace("\xa0", " ").strip()
 
     if currency == "EUR":
-        # 嚴格比對德國站格式：例如 77,19 € 或 1.234,56 €
-        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})\s*€|€\s*(\d{1,3}(?:\.\d{3})*,\d{2})", clean_text)
-        if not m:
-            m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})", clean_text)
-        if m:
-            raw = (m.group(1) or (m.group(2) if m.lastindex and m.lastindex >= 2 else None))
-            if raw:
-                raw = raw.replace(".", "").replace(",", ".")
-                try:
-                    val = round(float(raw) * rates["EUR"], 2)
-                    return val if 15 <= val <= 1000 else None
-                except ValueError:
-                    return None
-        return None
+    # 嚴格比對德國站格式：例如 77,19 € 或 1.234,56 €
+    m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})", clean_text)
+    if m:
+        raw = m.group(1).replace(".", "").replace(",", ".")
+        try:
+            val = round(float(raw) * rates["EUR"], 2)
+            return val if 15 <= val <= 1000 else None
+        except ValueError:
+            return None
+    return None
+
 
     # US / JP 格式
     m = re.search(r"([\d,]+(?:\.\d{1,2})?)", clean_text)
