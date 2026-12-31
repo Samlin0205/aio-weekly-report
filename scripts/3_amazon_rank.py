@@ -40,7 +40,6 @@ def is_accessory(name: str) -> bool:
 
 
 def parse_price_usd(card, currency: str, rates: dict):
-    # 優先抓取 Amazon Best Sellers 專用的價格 HTML 元素，避免抓到標題數字或點數
     price_text = ""
     for sel in [
         "span._cDEzb_p13n-sc-price_3mJ9Z",
@@ -56,15 +55,32 @@ def parse_price_usd(card, currency: str, rates: dict):
     if not price_text:
         return None
 
+    # 清除空白與不換行空白 (NBSP)
+    clean_text = price_text.replace("\xa0", " ").strip()
+
     if currency == "EUR":
-        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})", price_text)
+        # 德國站格式：1.234,56 € 或 77,19 €
+        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})|(\d+(?:,\d{1,2})?)", clean_text)
         if m:
-            raw = m.group(1).replace(".", "").replace(",", ".")
+            raw = (m.group(1) or m.group(2)).replace(".", "").replace(",", ".")
             try:
                 val = round(float(raw) * rates["EUR"], 2)
-                return val if val >= 15 else None
+                return val if 15 <= val <= 1000 else None
             except ValueError:
                 return None
+        return None
+
+    # US / JP 格式：去掉千分位逗號
+    m = re.search(r"([\d,]+(?:\.\d{1,2})?)", clean_text)
+    if not m:
+        return None
+
+    raw = m.group(1).replace(",", "")
+    try:
+        val = round(float(raw) * rates.get(currency, 1.0), 2)
+        return val if 15 <= val <= 1000 else None
+    except ValueError:
+        return None
 
     m = re.search(r"([\d,]+(?:\.\d{1,2})?)", price_text)
     if not m:
