@@ -222,20 +222,22 @@
 
     let REPORTS = [];
 
-    function selectReport(index) {
-      const report = REPORTS[index];
-      if (!report) return;
+         function selectReport(index) {
+        const report = REPORTS[index];
+        if (!report) return;
 
-      pdfFrame.src = report.file;
-      openLink.href = report.file;
-      downloadLink.href = report.file;
-      downloadLink.setAttribute("download", report.file.split("/").pop());
-      currentMeta.textContent = report.label;
+        const pdfUrl = report.url || (report.file.startsWith("output/") ? report.file : `output/${report.file}`);
+        pdfFrame.src = pdfUrl;
+        openLink.href = pdfUrl;
+        downloadLink.href = pdfUrl;
+        downloadLink.setAttribute("download", pdfUrl.split("/").pop());
+        currentMeta.textContent = report.label || `最新期別：${report.date}`;
 
-      document.querySelectorAll(".archive-item").forEach((el, i) => {
-        el.classList.toggle("active", i === index);
-      });
-    }
+        document.querySelectorAll(".archive-item").forEach((el, i) => {
+          el.classList.toggle("active", i === index);
+        });
+      }
+
 
     function renderArchive() {
       archiveList.innerHTML = "";
