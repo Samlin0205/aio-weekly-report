@@ -34,9 +34,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINIAPIKEY }}
         run: |
           python scripts/1_macro_inputs.py
+          python scripts/4_components_inputs.py
           python scripts/2_news_collect.py
           python scripts/3_amazon_rank.py
-          python scripts/4_components_inputs.py
           python scripts/5_build_pdf.py
 
       - name: 5. 將最新的檔案存回 GitHub（自動觸發網頁更新）
