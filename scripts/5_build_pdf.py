@@ -5,6 +5,23 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+
+# 優先嘗試載入系統安裝的思源黑體 (TTF/TTC)，找不到則退回 ReportLab 內建日文字型
+CJK_FONT = "HeiseiKakuGo-W5"  # 內建日文黑體備援
+font_candidates = [
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+]
+for fpath in font_candidates:
+    if Path(fpath).exists():
+        pdfmetrics.registerFont(TTFont("NotoCJK", fpath, subfontIndex=0))
+        CJK_FONT = "NotoCJK"
+        break
+if CJK_FONT == "HeiseiKakuGo-W5":
+    pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
 
 Path("output").mkdir(exist_ok=True)
 today = datetime.now().strftime("%Y-%m-%d")
@@ -16,7 +33,8 @@ news = json.loads(Path("data/news.json").read_text(encoding="utf-8")) if Path("d
 amazon = json.loads(Path("data/amazon.json").read_text(encoding="utf-8")) if Path("data/amazon.json").exists() else {}
 
 doc = SimpleDocTemplate(str(pdf_path), pagesize=landscape(A4), rightMargin=28, leftMargin=28, topMargin=28, bottomMargin=28)
-styles = getSampleStyleSheet()
+for style_name in ["Normal", "Title", "Heading2"]:
+    styles[style_name].fontName = CJK_FONT
 elements = []
 
 # Page 1: Cover + Macro + Executive Summary
@@ -62,6 +80,7 @@ t_news.setStyle(TableStyle([
     ("GRID", (0, 0), (-1, -1), 0.4, colors.lightgrey),
     ("FONTSIZE", (0, 0), (-1, -1), 8),
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    ("FONTNAME", (0, 0), (-1, -1), CJK_FONT),
 ]))
 elements.append(t_news)
 
@@ -83,6 +102,7 @@ for region, items in amazon.items():
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("GRID", (0, 0), (-1, -1), 0.4, colors.lightgrey),
         ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("FONTNAME", (0, 0), (-1, -1), CJK_FONT),
     ]))
     elements.append(t_amz)
 
