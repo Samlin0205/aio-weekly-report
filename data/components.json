@@ -1,0 +1,39 @@
+{
+  "DRAM": {
+    "status": "Up",
+    "summary": "DRAM contract prices are increasing at a moderate pace into early 2027.",
+    "source": "TrendForce / TechPowerUp",
+    "headlines": [
+      "(PR) DRAM Contract Price Increases to Moderate in 1Q27; NAND Flash Prices Turn Downward Amid Tighter U.S. Export Controls and Weak Consumer Demand (https://www.techpowerup.com/356252/dram-contract-price-increases-to-moderate-in-1q27-nand-flash-prices-turn-downward-amid-tighter-u-s-export-controls-and-weak-consumer-demand)"
+    ]
+  },
+  "SSD": {
+    "status": "Down",
+    "summary": "NAND flash prices are turning downward amid weak consumer demand and export controls.",
+    "source": "TrendForce / TechPowerUp",
+    "headlines": [
+      "(PR) DRAM Contract Price Increases to Moderate in 1Q27; NAND Flash Prices Turn Downward Amid Tighter U.S. Export Controls and Weak Consumer Demand (https://www.techpowerup.com/356252/dram-contract-price-increases-to-moderate-in-1q27-nand-flash-prices-turn-downward-amid-tighter-u-s-export-controls-and-weak-consumer-demand)",
+      "Intel's Optional Telemetry Software Reportedly Writes Up to 11.5 GB to SSDs Per Day (https://www.techpowerup.com/356239/intels-optional-telemetry-software-reportedly-writes-up-to-11-5-gb-to-ssds-per-day)"
+    ]
+  },
+  "CPU": {
+    "status": "Stable",
+    "summary": "Handheld enthusiasts are successfully utilizing NPUs for frame generation on Ryzen processors.",
+    "source": "Tom's Hardware / TechPowerUp",
+    "headlines": [
+      "Handheld enthusiast taps the NPU for frame generation on the ROG Xbox Ally X — Ally FrameGen reduces FPS losses and input lag compared to GPU-based frame generation on Ryzen AI Z2 Extreme (https://www.tomshardware.com/video-games/handheld-gaming/handheld-enthusiast-taps-the-npu-for-frame-generation-on-the-rog-xbox-ally-x-ally-framegen-reduces-fps-losses-and-input-lag-compared-to-gpu-based-frame-generation-on-ryzen-ai-z2-extreme)"
+    ]
+  },
+  "GPU": {
+    "status": "Stable",
+    "summary": "New high-end GPUs emerge while modders explore multi-card setups and core unlocking tools.",
+    "source": "Tom's Hardware / TechPowerUp",
+    "headlines": [
+      "Early Moore Threads S180 RT performance falls short of its paper potential — new Chinese flagship card trades blows with the RTX 5060 in ray-traced 3DMark Speed Way test (https://www.tomshardware.com/pc-components/gpus/early-moore-threads-s180-rt-performance-falls-short-of-its-paper-potential-new-chinese-flagship-card-trades-blows-with-the-rtx-5060-in-ray-traced-3dmark-speed-way-test)",
+      "Modder uses two RTX 5090 cards in 'SLI' to nearly top the 3DMark Fire Strike Extreme leaderboards (https://www.tomshardware.com/pc-components/gpus/modder-uses-two-rtx-5090-cards-in-sli-to-nearly-top-the-3dmark-fire-strike-extreme-leaderboards-modded-setup-leverages-a-pair-of-gpus-for-a-world-first)",
+      "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM (https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai)",
+      "LG teases 3.46-pound, 17-inch RTX 5060 laptop — ‘world’s lightest 17-inch Aerominum laptop with GeForce RTX 5060 graphics’ weighs less than the 14-inch Razer Blade (https://www.tomshardware.com/laptops/gaming-laptops/lg-teases-the-worlds-lightest-3-46-pound-17-inch-rtx-5060-laptop-it-weighs-less-than-a-14-inch-razer-blade)",
+      "Free tool unlocks disabled CUDA cores on RTX 40-series GPUs without a VBIOS flash (https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores)"
+    ]
+  }
+}

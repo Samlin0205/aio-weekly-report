@@ -1,20 +1,17 @@
 [
   {
     "date": "2026-12-31",
-    "label": "2026-12-31 · latest report",
-    "file": "./output/AIO_Weekly_Report_2026-12-31__FULL.pdf",
-    "latest": true
+    "filename": "AIO_Weekly_Report_2026-12-31__FULL.pdf",
+    "url": "output/AIO_Weekly_Report_2026-12-31__FULL.pdf"
   },
   {
     "date": "2026-12-30",
-    "label": "2026-12-30",
-    "file": "./output/AIO_Weekly_Report_2026-12-30__FULL.pdf",
-    "latest": false
+    "filename": "AIO_Weekly_Report_2026-12-30__FULL.pdf",
+    "url": "output/AIO_Weekly_Report_2026-12-30__FULL.pdf"
   },
   {
     "date": "2026-12-21",
-    "label": "2026-12-21",
-    "file": "./output/AIO_Weekly_Report_2026-12-21__FULL.pdf",
-    "latest": false
+    "filename": "AIO_Weekly_Report_2026-12-21__FULL.pdf",
+    "url": "output/AIO_Weekly_Report_2026-12-21__FULL.pdf"
   }
 ]
