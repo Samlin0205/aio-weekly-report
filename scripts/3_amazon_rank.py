@@ -39,19 +39,43 @@ def is_accessory(name: str) -> bool:
     return any(k in low for k in EXCLUDE_KEYWORDS)
 
 
-def parse_price_usd(text: str, currency: str, rates: dict):
-    # 支援 $76.99 / 108,62 € / ￥12,800 等格式
+def parse_price_usd(card, currency: str, rates: dict):
+    # 優先抓取 Amazon Best Sellers 專用的價格 HTML 元素，避免抓到標題數字或點數
+    price_text = ""
+    for sel in [
+        "span._cDEzb_p13n-sc-price_3mJ9Z",
+        "span.p13n-sc-price",
+        "span.a-price span.a-offscreen",
+    ]:
+        loc = card.locator(sel)
+        if loc.count() > 0:
+            price_text = loc.first.inner_text().strip()
+            if price_text:
+                break
+
+    if not price_text:
+        return None
+
     if currency == "EUR":
-        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})\s*€|€\s*(\d{1,3}(?:\.\d{3})*,\d{2})", text)
+        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})", price_text)
         if m:
-            raw = (m.group(1) or m.group(2)).replace(".", "").replace(",", ".")
+            raw = m.group(1).replace(".", "").replace(",", ".")
             try:
-                return round(float(raw) * rates["EUR"], 2)
+                val = round(float(raw) * rates["EUR"], 2)
+                return val if val >= 15 else None
             except ValueError:
                 return None
 
-    m = re.search(r"[\$€¥£￥]\s?([\d.,]+)|([\d.,]+)\s?[€￥円]", text)
+    m = re.search(r"([\d,]+(?:\.\d{1,2})?)", price_text)
     if not m:
+        return None
+
+    raw = m.group(1).replace(",", "")
+    try:
+        val = round(float(raw) * rates.get(currency, 1.0), 2)
+        # 簡單防呆：水冷散熱器價格若異常低於 15 美元，視為抓取異常回傳 None
+        return val if val >= 15 else None
+    except ValueError:
         return None
 
     raw = (m.group(1) or m.group(2)).strip()
@@ -145,7 +169,7 @@ with sync_playwright() as p:
                         continue
 
                     rank_counter += 1
-                    price_usd = parse_price_usd(text, currency, rates)
+                    price_usd = parse_price_usd(card, currency, rates)
 
                     if asin in prev_ranks:
                         diff = prev_ranks[asin] - rank_counter
