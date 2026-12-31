@@ -3,6 +3,7 @@ import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import feedparser
+import time  # 若檔案最上方還沒有這行，請補上
 
 Path("data").mkdir(exist_ok=True)
 config = json.loads(Path("config/settings.json").read_text(encoding="utf-8"))
@@ -47,22 +48,35 @@ for feed in config["rss_feeds"]:
 ai_summary = "No GEMINI_API_KEY configured. Showing raw collected headlines."
 api_key = os.environ.get("GEMINI_API_KEY")
 if api_key and articles:
+  from google import genai
+
+  client = genai.Client(api_key=api_key)
+  headlines_text = "\n".join([
+      f"- [{a['date']}] ({a['brand']} / {a['source']}) {a['title']}"
+      for a in articles[:30]
+  ])
+  prompt = (
+      "You are a senior PC cooling hardware PM. Summarize these AIO liquid"
+      " cooling news headlines into 4 concise executive bullet points in"
+      " English (cover brand activity, new launches, pricing, and highlight any"
+      " be quiet! / Asetek mentions):\n\n"
+      + headlines_text
+  )
+
+  ai_summary = "Gemini summary failed after retries."
+  # 先嘗試輕量版 (較不易 503)，失敗會等幾秒再試，最多 3 次
+  for attempt in range(1, 4):
+    model_name = "gemini-3.5-flash-lite" if attempt <= 2 else "gemini-3.5-flash"
     try:
-        from google import genai
-        client = genai.Client(api_key=api_key)
-        headlines_text = "\n".join(
-            [f"- [{a['date']}] ({a['brand']} / {a['source']}) {a['title']}" for a in articles[:30]]
-        )
-        prompt = (
-            "You are a senior PC cooling hardware PM. Summarize these AIO liquid cooling "
-            "news headlines into 4 concise executive bullet points in English (cover brand "
-            "activity, new launches, pricing, and highlight any be quiet! / Asetek mentions):\n\n"
-            + headlines_text
-        )
-        resp = client.models.generate_content(model="gemini-3.5-flash", contents=prompt)
-        ai_summary = resp.text.strip()
+      resp = client.models.generate_content(model=model_name, contents=prompt)
+      ai_summary = resp.text.strip()
+      print(f"[OK] Gemini summary generated using {model_name}")
+      break
     except Exception as e:
-        ai_summary = f"Gemini summary failed: {e}"
+      print(f"[WARN] {model_name} attempt {attempt} failed: {e}")
+      ai_summary = f"Gemini summary failed: {e}"
+      if attempt < 3:
+        time.sleep(5 * attempt)
 
 output = {"articles": articles[:40], "executive_summary": ai_summary}
 Path("data/news.json").write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
