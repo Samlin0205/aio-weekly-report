@@ -52,25 +52,29 @@ def parse_price_usd(card, currency: str, rates: dict):
             if price_text:
                 break
 
+    # 若專用元素沒抓到，退回從整張卡片尋找帶有貨幣符號的價格
     if not price_text:
-        return None
+        price_text = card.inner_text()
 
-    # 清除空白與不換行空白 (NBSP)
     clean_text = price_text.replace("\xa0", " ").strip()
 
     if currency == "EUR":
-        # 德國站格式：1.234,56 € 或 77,19 €
-        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})|(\d+(?:,\d{1,2})?)", clean_text)
+        # 嚴格比對德國站格式：例如 77,19 € 或 1.234,56 €
+        m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})\s*€|€\s*(\d{1,3}(?:\.\d{3})*,\d{2})", clean_text)
+        if not m:
+            m = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{2})", clean_text)
         if m:
-            raw = (m.group(1) or m.group(2)).replace(".", "").replace(",", ".")
-            try:
-                val = round(float(raw) * rates["EUR"], 2)
-                return val if 15 <= val <= 1000 else None
-            except ValueError:
-                return None
+            raw = (m.group(1) or (m.group(2) if m.lastindex and m.lastindex >= 2 else None))
+            if raw:
+                raw = raw.replace(".", "").replace(",", ".")
+                try:
+                    val = round(float(raw) * rates["EUR"], 2)
+                    return val if 15 <= val <= 1000 else None
+                except ValueError:
+                    return None
         return None
 
-    # US / JP 格式：去掉千分位逗號
+    # US / JP 格式
     m = re.search(r"([\d,]+(?:\.\d{1,2})?)", clean_text)
     if not m:
         return None
@@ -80,10 +84,6 @@ def parse_price_usd(card, currency: str, rates: dict):
         val = round(float(raw) * rates.get(currency, 1.0), 2)
         return val if 15 <= val <= 1000 else None
     except ValueError:
-        return None
-
-    m = re.search(r"([\d,]+(?:\.\d{1,2})?)", price_text)
-    if not m:
         return None
 
     raw = m.group(1).replace(",", "")
