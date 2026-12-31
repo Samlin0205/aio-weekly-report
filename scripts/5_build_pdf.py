@@ -411,6 +411,19 @@ for p in pdfs:
         "url": f"output/{p.name}",
     })
 
+# 同步更新 output/reports.json 供 GitHub Pages 歷期清單讀取
+pdfs = sorted(Path("output").glob("*.pdf"), key=lambda p: p.name, reverse=True)
+reports_index = []
+for p in pdfs:
+    parts = p.name.split("_")
+    date_part = next((pt for pt in parts if len(pt) == 10 and pt.count("-") == 2), today_str)
+    reports_index.append({
+        "date": date_part,
+        "filename": p.name,
+        "file": p.name,
+        "url": f"output/{p.name}",
+    })
+
 Path("output/reports.json").write_text(
     json.dumps(reports_index, ensure_ascii=False, indent=2),
     encoding="utf-8",
