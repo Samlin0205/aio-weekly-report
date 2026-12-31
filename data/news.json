@@ -33,20 +33,20 @@
       "link": "https://www.tomshardware.com/pc-components/ryzen-7-5800x3d-budget-gaming-combo-shaves-usd65-off-with-32gb-ram-asus-tuf-gaming-motherboard-from-newegg-just-usd643-buys-your-way-into-a-solid-foundation-for-an-am4-pc"
     },
     {
-      "date": "2026-12-28",
-      "region": "US",
-      "source": "Tom's Hardware",
-      "brand": "ASUS",
-      "title": "Asus quietly scrubs 'next-generation graphics cards' from CES 2027 tease",
-      "link": "https://www.tomshardware.com/pc-components/gpus/asus-quietly-scrubs-next-generation-graphics-cards-from-ces-2027-tease-january-5-rog-event-now-promises-innovative-gpu-and-power-solutions"
+      "date": "2026-12-30",
+      "region": "TW",
+      "source": "TechPowerUp",
+      "brand": "ID-COOLING",
+      "title": "(PR) ESGAMING Introduces FLOAT M240 PC Case, Bringing Signature Floating Design to a More Accessible Price Point",
+      "link": "https://www.techpowerup.com/356262/esgaming-introduces-float-m240-pc-case-bringing-signature-floating-design-to-a-more-accessible-price-point"
     },
     {
-      "date": "2026-12-27",
-      "region": "US",
-      "source": "Tom's Hardware",
-      "brand": "MSI",
-      "title": "MSI's RTX 5070 gaming laptop gets massive $900 price cut at Best Buy",
-      "link": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199"
+      "date": "2026-12-30",
+      "region": "TW",
+      "source": "TechPowerUp",
+      "brand": "General",
+      "title": "(PR) ASRock Launches OSD Pilot for Intuitive Monitor Control on Windows PCs",
+      "link": "https://www.techpowerup.com/356259/asrock-launches-osd-pilot-for-intuitive-monitor-control-on-windows-pcs"
     },
     {
       "date": "2026-12-30",
@@ -145,20 +145,12 @@
       "link": "https://www.techpowerup.com/356124/thermalright-put-a-screen-on-a-gpu-anti-sag-bracket-because-why-not"
     },
     {
-      "date": "2026-12-24",
-      "region": "TW",
-      "source": "TechPowerUp",
-      "brand": "ASUS",
-      "title": "Google Could Be Working on Its First Desktop Googlebook",
-      "link": "https://www.techpowerup.com/356111/google-could-be-working-on-its-first-desktop-googlebook"
-    },
-    {
-      "date": "2026-12-24",
-      "region": "TW",
-      "source": "TechPowerUp",
-      "brand": "ASUS",
-      "title": "ASUS' Next Vivobook S14 Could Ditch the Cooling Fan",
-      "link": "https://www.techpowerup.com/356110/asus-next-vivobook-s14-could-ditch-the-cooling-fan"
+      "date": "2026-12-30",
+      "region": "DE",
+      "source": "ComputerBase",
+      "brand": "MSI",
+      "title": "Cubi NUC AI+ (3MG) im Test: MSIs derzeit stärkster kubischer Mini-PC",
+      "link": "https://www.computerbase.de/artikel/pc-systeme/msi-cubi-nuc-ai-3mg-mini-pc-test.100807/"
     },
     {
       "date": "2026-12-29",
@@ -177,5 +169,5 @@
       "link": "https://www.computerbase.de/news/monitore/vrr-flackern-ki-schreibt-jetzt-auch-monitor-firmware-und-schaltet-funktionen-frei.101016/"
     }
   ],
-  "executive_summary": "Here is the executive summary of the latest industry news, tailored for PC cooling hardware management:\n\n*   **AIO & Cooling Product Launches:** ESGAMING unveiled the NEBULA550 AIO liquid cooler featuring a large 5.5-inch rotatable LCD screen, highlighting the market's ongoing demand for customizable displays. Additionally, Thermalright extended this screen trend to GPU anti-sag brackets, while ASUS is reportedly experimenting with fanless designs for upcoming ultraportables.\n*   **Supply Chain & Pricing Dynamics:** Major OEMs (ASUS, MSI, and Acer) have aggressively inflated component inventories—jumping up to nearly 140%—to hedge against impending price increases. Concurrently, aggressive promotional pricing and deep cuts are hitting current-gen laptops and legacy motherboard/CPU bundles to clear channels ahead of trade show season.\n*   **Brand Activity & Pre-CES Strategy:** Ecosystem partners are finalizing their CES 2027 push, with ASRock and MAXSUN teasing next-gen Z990 motherboards and Cooler Master showcasing new Platinum-certified power supplies and chassis. Conversely, ASUS has walked back teases regarding next-gen desktop graphics cards for the event.\n*   **Competitor & OEM Tracking (be quiet! / Asetek):** Neither **be quiet!** nor **Asetek** was mentioned in this news cycle, indicating a quiet pre-CES media window for both liquid cooling competitors as they withhold major announcements for the show floor."
+  "executive_summary": "Here is the executive summary based on the latest industry headlines from a PC cooling hardware PM perspective:\n\n* **New AIO Product Launches:** ESGAMING expanded its cooling lineup with the launch of the NEBULA550 AIO liquid cooler, emphasizing the ongoing market push for premium visual customization by featuring a large 5.5-inch rotatable LCD display.\n* **Brand Activity & Supply Chain Risk:** Major system and component vendors (ASUS, Acer, and MSI) have aggressively expanded inventories by nearly 140% to hedge against looming component price increases ahead of CES 2027.\n* **Pricing & Value Segment Shifts:** Hardware brands are leaning into cost-sensitive market segments via aggressive value bundles (e.g., discounted AM4 platform combos), accessible chassis releases (ESGAMING Float M240), and budget-focused legacy GPU re-releases in regional markets (GALAX RTX 3070 Ti at $536).\n* **Competitor Intel (be quiet! & Asetek):** Neither **be quiet!** nor **Asetek** were featured in the current news cycle, signaling a quiet holding period for both brands ahead of major Q1 announcements."
 }

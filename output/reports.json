@@ -1,9 +1,15 @@
 [
   {
-    "date": "2026-12-30",
-    "label": "2026-12-30 · latest report",
-    "file": "./output/AIO_Weekly_Report_2026-12-30__FULL.pdf",
+    "date": "2026-12-31",
+    "label": "2026-12-31 · latest report",
+    "file": "./output/AIO_Weekly_Report_2026-12-31__FULL.pdf",
     "latest": true
+  },
+  {
+    "date": "2026-12-30",
+    "label": "2026-12-30",
+    "file": "./output/AIO_Weekly_Report_2026-12-30__FULL.pdf",
+    "latest": false
   },
   {
     "date": "2026-12-21",
