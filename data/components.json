@@ -1,7 +1,7 @@
 {
   "DRAM": {
     "status": "Down",
-    "summary": "Used DDR4 memory prices plummet significantly in China while future contract price increases moderate.",
+    "summary": "Used DDR4 memory prices plummet significantly in China while contract price increases moderate.",
     "source": "TrendForce / TechPowerUp",
     "headlines": [
       "Used DDR4 Memory Prices Plummet in China, Some Modules Down Over 70% (https://www.techpowerup.com/356284/used-ddr4-memory-prices-plummet-in-china-some-modules-down-over-70)",
@@ -10,7 +10,7 @@
   },
   "SSD": {
     "status": "Down",
-    "summary": "NAND flash prices are turning downward amid tighter export controls and weak consumer demand.",
+    "summary": "NAND flash prices turn downward amid weaker consumer demand and export controls.",
     "source": "TrendForce / TechPowerUp",
     "headlines": [
       "(PR) DRAM Contract Price Increases to Moderate in 1Q27; NAND Flash Prices Turn Downward Amid Tighter U.S. Export Controls and Weak Consumer Demand (https://www.techpowerup.com/356252/dram-contract-price-increases-to-moderate-in-1q27-nand-flash-prices-turn-downward-amid-tighter-u-s-export-controls-and-weak-consumer-demand)",
@@ -19,20 +19,20 @@
   },
   "CPU": {
     "status": "n/a",
-    "summary": "No CPU headlines were provided for analysis.",
+    "summary": "No relevant CPU headlines or market updates were provided.",
     "source": "Tom's Hardware / TechPowerUp",
     "headlines": []
   },
   "GPU": {
-    "status": "Up",
-    "summary": "High-end graphics cards show strong performance, new hardware variants, and heavily inflated smuggling prices.",
+    "status": "Stable",
+    "summary": "New high-end GPUs and dual RTX 5090 SLI configurations make headlines.",
     "source": "Tom's Hardware / TechPowerUp",
     "headlines": [
       "Modder uses two RTX 5090 cards in 'SLI' to nearly top the 3DMark Fire Strike Extreme leaderboards (https://www.tomshardware.com/pc-components/gpus/modder-uses-two-rtx-5090-cards-in-sli-to-nearly-top-the-3dmark-fire-strike-extreme-leaderboards-modded-setup-leverages-a-pair-of-gpus-for-a-world-first)",
       "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM (https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai)",
       "LG teases 3.46-pound, 17-inch RTX 5060 laptop — ‘world’s lightest 17-inch Aerominum laptop with GeForce RTX 5060 graphics’ weighs less than the 14-inch Razer Blade (https://www.tomshardware.com/laptops/gaming-laptops/lg-teases-the-worlds-lightest-3-46-pound-17-inch-rtx-5060-laptop-it-weighs-less-than-a-14-inch-razer-blade)",
-      "Free tool unlocks disabled CUDA cores on RTX 40-series GPUs without a VBIOS flash (https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores)",
-      "South Korea emerges as a new route for RTX 5090 smuggling into China, triples prices to $12,000 (https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers)"
+      "NVIDIA SLI Makes Unofficial Return with Dual GeForce RTX 5090 Configuration (https://www.techpowerup.com/356261/nvidia-sli-makes-unofficial-return-with-dual-geforce-rtx-5090-configuration)",
+      "Moore Threads MTT S180 3DMark Speedway Test Puts it at RTX 5060 Performance Level (https://www.techpowerup.com/356255/moore-threads-mtt-s180-3dmark-speedway-test-puts-it-at-rtx-5060-performance-level)"
     ]
   }
 }

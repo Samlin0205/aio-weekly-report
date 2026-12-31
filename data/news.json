@@ -9,20 +9,12 @@
       "link": "https://www.tomshardware.com/pc-components/asus-acer-and-msi-inventories-rocket-as-they-seek-to-protect-themselves-from-price-rises-but-consumers-are-losing-interest-in-their-pricey-pcs"
     },
     {
-      "date": "2026-12-28",
-      "region": "US",
-      "source": "Tom's Hardware",
-      "brand": "General",
-      "title": "ASRock shows off new Intel Z990 motherboards, other PC components ahead of CES 2027",
-      "link": "https://www.tomshardware.com/pc-components/motherboards/asrock-shows-off-new-intel-z990-motherboards-other-pc-components-ahead-of-ces-2027-next-gen-boards-520hz-triple-mode-gaming-monitor-3-000w-supply-and-more-teased-before-the-show-opens"
-    },
-    {
-      "date": "2026-12-28",
-      "region": "US",
-      "source": "Tom's Hardware",
-      "brand": "Cooler Master",
-      "title": "Cooler Master MWE Gold 1000 V4 power supply review: Platinum certified, sensibly priced",
-      "link": "https://www.tomshardware.com/pc-components/power-supplies/cooler-master-mwe-gold-1000-v4-power-supply-review"
+      "date": "2026-12-31",
+      "region": "TW",
+      "source": "TechPowerUp",
+      "brand": "Corsair",
+      "title": "ATK Gear Teases Aimlabs Collaboration Following Corsair PureVector Launch in 2026",
+      "link": "https://www.techpowerup.com/356296/atk-gear-teases-aimlabs-collaboration-following-corsair-purevector-launch-in-2026"
     },
     {
       "date": "2026-12-30",
@@ -161,5 +153,5 @@
       "link": "https://www.computerbase.de/news/monitore/vrr-flackern-ki-schreibt-jetzt-auch-monitor-firmware-und-schaltet-funktionen-frei.101016/"
     }
   ],
-  "executive_summary": "As a senior PC cooling hardware PM, here is the executive summary of the relevant cooling and market news based on the provided headlines:\n\n* **Brand Activity & Stockpiling:** Major PC hardware brands including ASUS, Acer, and MSI have aggressively scaled up their component inventories by nearly 140% ahead of CES 2027 to hedge against anticipated price increases.\n* **New AIO Liquid Cooler Launches:** ESGAMING expanded its cooling portfolio with the introduction of the NEBULA550 AIO liquid cooler, featuring a prominent 5.5-inch rotatable LCD display targeted at enthusiast aesthetics.\n* **Pricing & Market Trends:** Component pricing strategies remain focused on balancing high-end features—such as integrated LCDs and premium materials—with accessible market positioning across new chassis and cooling hardware.\n* **be quiet! & Asetek Mentions:** *Note: There are no explicit mentions of be quiet! or Asetek in the current news cycle, indicating quiet periods for these specific brands ahead of official CES 2027 announcements.*"
+  "executive_summary": "As a senior PC cooling hardware PM, here are the executive bullet points based on the provided news headlines:\n\n* **Brand Activity & Stockpiling:** Major PC hardware brands—including ASUS, Acer, and MSI—are aggressively hedging against anticipated price hikes, driving component inventories up by nearly 140%.\n* **New AIO Product Launches:** ESGAMING has expanded its liquid cooling lineup with the introduction of the NEBULA550 AIO cooler, featuring an integrated 5.5-inch rotatable LCD display.\n* **Pricing & Market Positioning:** While specific direct pricing for the new AIO launch was not detailed, broader market pressures (such as component stockpiling) indicate that brands are actively positioning their supply chains to manage rising cost structures heading into 2027.\n* **Specific Brand Mentions:** The current news cycle features heavy activity from tier-one brands like ASUS, MSI, Acer, and ASRock (predominantly around motherboards, displays, and inventory strategies), with **no direct mentions of *be quiet!* or *Asetek*** in this period's cooling updates."
 }
