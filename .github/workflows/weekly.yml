@@ -26,9 +26,10 @@ jobs:
 
       - name: 3. 安裝套件與 Playwright 瀏覽器
         run: |
+          sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
           pip install -r requirements.txt
           playwright install --with-deps chromium
-
+          
       - name: 4. 執行 Python 腳本產出週報
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINIAPIKEY }}
